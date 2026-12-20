@@ -31,6 +31,7 @@
     }
   },
   "nav": [
+    { "label": "過ごし方ガイド", "href": "/guide/", "en": "GUIDE" },
     {
       "label": "楽しみ方",
       "href": "/#guide"

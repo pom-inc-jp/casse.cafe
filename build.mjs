@@ -449,7 +449,12 @@ async function build() {
     ? `<ul class="marquee-track" data-nobreak>${half.map((m, i) => mediaItem(m, i >= media.length)).join('')}${half.map((m) => mediaItem(m, true)).join('')}</ul>`
     : '<p class="empty">ただいま準備中です。</p>';
 
+  // 過ごし方ガイドのドリンク込み料金は現在の一般料金から算出する。
+  const guest = site.charge.rows.find(row => row.label === '一般');
+  const drink = menu.categories.flatMap(cat => cat.items).find(item => item.name === 'レモンスカッシュ');
+  const guidePrices = guest.prices.map(price => (price + drink.in).toLocaleString('ja-JP'));
   const shared = {
+    guideGuest: { weekday: guidePrices[0], holiday: guidePrices[1] },
     site,
     ig,
     build: { version: t0.toString(36), year: new Date().getFullYear() },
