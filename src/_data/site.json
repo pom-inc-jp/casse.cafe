@@ -31,7 +31,6 @@
     }
   },
   "nav": [
-    { "label": "過ごし方ガイド", "href": "/guide/", "en": "GUIDE" },
     {
       "label": "楽しみ方",
       "href": "/#guide"
@@ -55,7 +54,8 @@
     {
       "label": "お知らせ",
       "href": "/#news"
-    }
+    },
+    { "label": "過ごし方ガイド", "href": "/guide/", "en": "GUIDE" }
   ],
   "genres": {
     "announce": "お知らせ",

@@ -37,6 +37,7 @@
   // 閉じるたびに A面 ↔ B面 が入れ替わる（ラベルの色が変わる。前回の面は覚えておく）
   var fab = document.querySelector('[data-fab]');
   if (fab) {
+    var guidePage = !!document.querySelector('.guide-page');
     var btn = fab.querySelector('.fab-btn');
     var sheet = fab.querySelector('.fab-sheet');
     var sideText = fab.querySelector('.cs-side');
@@ -64,7 +65,7 @@
     var update = function () {
       ticking = false;
       var y = window.scrollY || 0;
-      var show = y > SHOW_AT;
+      var show = guidePage || y > SHOW_AT;
       fab.classList.toggle('is-shown', show);
       if (!show && isOpen()) setOpen(false);
       if (!reduce) {
