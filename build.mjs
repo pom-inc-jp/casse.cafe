@@ -394,7 +394,7 @@ function menuItem(menu, name) {
 }
 
 let SITE;
-function footHtml(lang) {
+function footHtml(lang, guide = false) {
   const site = SITE;
   const en = lang === 'en';
   const f = site.footer[lang];
@@ -405,9 +405,11 @@ function footHtml(lang) {
   const rows = [
     row(f.address, en ? esc(site.en.store.address) : `〒${esc(st.zip)} ${esc(st.address)}`),
     row(f.hours, esc(en ? `${st.opens}–${st.closes}` : `${st.opens}〜${st.closes}`) + `<span class="note">${esc(f.noReserve)}</span>`),
+    ...(guide ? [row(f.contact, a('/shooting/', f.contactPage) + '<br>' + esc(site.email))] : [
     row(f.contact, (en ? '' : `${a('/shooting/', f.contactPage)}<br>`) + `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`),
     row(f.sister, a(st.sister.url, sister)),
     row(f.company, a('https://pom-inc.co.jp/', f.companyName))
+    ])
   ];
   return `<dl class="foot-list">${rows.join('')}</dl>`;
 }
@@ -449,7 +451,12 @@ async function build() {
     ? `<ul class="marquee-track" data-nobreak>${half.map((m, i) => mediaItem(m, i >= media.length)).join('')}${half.map((m) => mediaItem(m, true)).join('')}</ul>`
     : '<p class="empty">ただいま準備中です。</p>';
 
+  // 過ごし方ガイドのドリンク込み料金は現在の一般料金から算出する。
+  const guest = site.charge.rows.find(row => row.label === '一般');
+  const drink = menu.categories.flatMap(cat => cat.items).find(item => item.name === 'レモンスカッシュ');
+  const guidePrices = guest.prices.map(price => (price + drink.in).toLocaleString('ja-JP'));
   const shared = {
+    guideGuest: { weekday: guidePrices[0], holiday: guidePrices[1] },
     site,
     ig,
     build: { version: t0.toString(36), year: new Date().getFullYear() },
@@ -557,6 +564,9 @@ async function build() {
   }
 
   async function writePage(urlPath, html) {
+    if (urlPath.startsWith('/guide/') && /<a\b[^>]*\shref=["'](?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(html)) {
+      throw new Error(`${urlPath} に外部リンクが残っています`);
+    }
     const file = urlPath.endsWith('/') ? path.join(OUT, urlPath, 'index.html') : path.join(OUT, urlPath);
     await fs.mkdir(path.dirname(file), { recursive: true });
     // 日本語を文節の切れ目で改行させる（lib/phrase.mjs）
@@ -571,8 +581,14 @@ async function build() {
     const urlPath = meta.path || '/' + rel.replace(/index\.html$/, '');
     if (meta.cafeJsonLd) meta.jsonld = cafeJsonLd(site);
     const ctx = pageCtx(meta, urlPath);
-    const content = render(body, ctx, partials, `pages/${rel}`);
-    await writePage(urlPath, render(layouts.default, { ...ctx, content }, partials, '_layouts/default.html'));
+    // ガイドの共通メニューとフッターには店舗内のリンクだけを表示する。
+    let pagePartials = partials;
+    if (urlPath.startsWith('/guide/')) {
+      pagePartials = { ...partials, fab: partials.fab.replace(/<p class="fab-ig">.*?<\/p>/s, '') };
+      ctx.page.foot = footHtml('ja', true);
+    }
+    const content = render(body, ctx, pagePartials, `pages/${rel}`);
+    await writePage(urlPath, render(layouts.default, { ...ctx, content }, pagePartials, '_layouts/default.html'));
     if (!meta.noindex) sitemap.push({ loc: `${site.url}${urlPath}`, lastmod: new Date(t0).toISOString().slice(0, 10) });
   }
 
