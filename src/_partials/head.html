@@ -26,9 +26,5 @@
 <link rel="alternate" type="application/rss+xml" title="{{site.name}} お知らせ" href="/feed.xml">
 {{{page.jsonld}}}
 <!-- 文字（読み込みを待たずに表示し、読み込み後に切り替わる） -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"></noscript>
+{{> fonts}}
 <link rel="stylesheet" href="/assets/css/casse.css?v={{build.version}}">
