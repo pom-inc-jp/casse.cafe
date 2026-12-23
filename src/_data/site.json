@@ -9,6 +9,27 @@
   "instagram": "casse.cafe",
   "email": "contact@casse.cafe",
   "hero": {
+    "controls": ["前へ", "一時停止", "次へ", "再生"],
+    "controlsEn": ["Previous", "Pause", "Next", "Play"],
+    "movies": [
+      {"file": "casse-choose", "alt": "棚からカセットを選ぶ人", "altEn": "A guest choosing a cassette from the shelf", "pos": "50% 40%"},
+      {"file": "casse-player", "alt": "カセットの入ったプレーヤーを持つ手", "altEn": "A hand holding a player with a cassette inside", "pos": "50% 50%"},
+      {"file": "casse-listen", "alt": "カセットを広げたテーブルで聴くふたり", "altEn": "Two guests listening at a table covered with cassettes", "pos": "50% 50%"},
+      {"file": "casse-set", "alt": "プレーヤーとカセット、ケーキを並べたテーブル", "altEn": "A player, a cassette and cake on a table", "pos": "50% 90%"},
+      {"file": "casse-pair", "alt": "ヘッドホンをつけて並んで座るふたり", "altEn": "Two guests with headphones sitting side by side", "pos": "50% 75%"},
+      {"file": "casse-shelf", "alt": "カセットが並ぶ棚の前の席にいる人", "altEn": "A guest at a table in front of the cassette shelves", "pos": "50% 60%"},
+      {"file": "casse-pick", "alt": "ヘッドホンをつけて棚のカセットを選ぶ人", "altEn": "A guest with headphones picking a cassette from the shelf", "pos": "50% 40%"},
+      {"file": "casse-seat", "alt": "ヘッドホンをつけて、カセットを広げたテーブルで聴く人", "altEn": "A guest with headphones at a table covered with cassettes", "pos": "50% 60%"},
+      {"file": "casse-rack", "alt": "カセットがぎっしり並ぶ棚", "altEn": "Shelves packed with cassettes", "pos": "50% 50%"},
+      {"file": "casse-deck", "alt": "CASSEのロゴが入った白いカセットプレーヤー", "altEn": "A white cassette player with the CASSE logo", "pos": "50% 50%"},
+      {"file": "casse-cup", "alt": "CASSEのカップのドリンクを混ぜる手", "altEn": "A hand stirring a drink in a CASSE cup", "pos": "50% 60%"},
+      {"file": "casse-bench", "alt": "店先の青いベンチでカセットプレーヤーを手にするふたり", "altEn": "Two guests on the blue bench in front of the shop", "pos": "50% 40%"},
+      {"file": "casse-evening", "alt": "夕方の店先のベンチで話す人たち", "altEn": "Guests talking on the bench outside in the evening", "pos": "50% 70%"},
+      {"file": "casse-toast", "alt": "ヘッドホンをつけて、カセットを手に話すふたり", "altEn": "Two guests with headphones talking over cassettes", "pos": "50% 80%"}
+    ],
+    "moviesPc": ["casse-choose", "casse-player", "casse-listen", "casse-bench", "casse-set", "casse-pair", "casse-shelf", "casse-evening", "casse-pick"],
+    "moviesPhone": ["casse-choose", "casse-player", "casse-bench", "casse-rack", "casse-toast", "casse-cup", "casse-pick", "casse-evening", "casse-deck", "casse-pair", "casse-seat", "casse-shelf"],
+    "photoPosPhone": ["50% 50%"],
     "file": "interior-white",
     "alt": "自然光が入る、白を基調にしたCASSEの店内",
     "lead": [
