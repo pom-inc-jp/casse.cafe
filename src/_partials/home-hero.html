@@ -2,8 +2,11 @@
 <section class="hero wrap">
   <div class="hero-media">
     <div class="spine" aria-hidden="true"><span lang="en">SIP COFFEE SPIN TAPES</span><span lang="en">EST 2025 TOKYO</span></div>
-    <!-- ここはのちほど動画に差し替える予定 -->
-    {{{page.t.heroImg}}}
+    <div class="slides" style="--photo-pos: {{site.hero.photoPosPhone.0}}">
+      <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.currentScript.parentElement.classList.add('film');</script>
+      {{{page.t.heroImg}}}
+      <script defer src="/assets/js/top-video.js?v={{build.version}}" data-film="{{page.t.film}}" onerror="this.parentElement.classList.remove('film')"></script>
+    </div>
   </div>
   <div class="hero-text hero-{{page.lang}}">
     <h1>{{{page.t.heroTitleHtml}}}</h1>
