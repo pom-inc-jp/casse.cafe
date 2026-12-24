@@ -9,9 +9,12 @@
 日英で、いまの写真と縦の動画を交互に見せる。動画は `src/static/top-video-v1/`（mp4 と同じ名前の jpg）、説明と位置は `site.json` の `hero.movies`、並びは PC が `moviesPc`（3本で1組）、スマホが `moviesPhone`（写真1枚のあとに1本ずつ3回。本数は3の倍数）。繰り返さず、動画が終わると次へ進むので、PC の同じ組の3本は長さをそろえる。動画を替えるときは、置き場の名前の番号も上げる（公開フォルダの mp4 入りのフォルダは上書きされないため）。
 
 ## トップ・ガイドのフォント
-src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v1.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
+src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v2.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
+
+2026-12-21　来店前の疑問に答えるガイドを確認用に追加（shibuya-takeout）。本番への移行は記事と一覧の差分のみ。公開時に料金・利用条件を再確認し、最新のmainの表示速度対策を維持する。
 
 ## 過ごし方ガイド（第3版）
+12月21日追加分を含む3記事は確認用。公開済み1記事と分けて管理。新規記事の動画は /guide-video-v5/ に配置し、確認後に公開する。
 
 第3版を /guide/ に追加。お知らせ・RSSとは別管理。記事内のリンクはサイト内のみ。人物の動きが伝わる短い無音動画を追加。動画は /guide-video-v3/ と /guide-video-v4/ に分けて配置。
 
@@ -50,3 +53,6 @@ src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字�
 | --- | --- |
 | pom-inc.co.jp | GitHub `pom-inc-jp/pom-inc.co.jp`。このサイトの `/news.json` を取り込む |
 | site-tools | GitHub `pom-inc-jp/site-tools`。公開のワークフロー |
+
+
+2026-12-25　確認用の枝は `draft/cafe-guides-v5`（下書き4本）。営業時間にお知らせへのリンクを追加し、カセット利用の手順とテイクアウト料金の説明を修正。全ガイドに合わせて書体を local-v2.css に更新。公開は川浦さんのOK後。
