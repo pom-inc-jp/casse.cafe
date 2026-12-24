@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "20261224-special-period",
+      "date": "2026-12-24",
+      "store": "casse",
+      "genre": "announce",
+      "title": "特別営業期間のお知らせ 2026冬",
+      "description": "2026年12月24日（木）〜12月28日（月）は、特別営業期間（冬休み期間）です。チャージ料金は土日祝日料金と同額となります。",
+      "body": [
+        { "type": "h2", "text": "特別営業期間（冬休み期間）" },
+        "2026年12月24日（木）〜12月28日（月）",
+        "※チャージ料金は土日祝日料金と同額となります。",
+        { "type": "h2", "text": "Special Holiday Hours (Winter Break)" },
+        "Thursday, December 24 – Monday, December 28, 2026",
+        "*Weekend and holiday cover charge rates apply during this period."
+      ]
+    },
+    {
       "id": "20261126-temporary-closure",
       "date": "2026-11-26",
       "store": "casse",
