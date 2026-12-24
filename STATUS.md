@@ -2,7 +2,14 @@
 
 新しいチャットで作業を始めるときは、まずこのファイルを読む。作業が終わったら、この表を最新に書き換える。
 
-最終更新：2026-12-21
+最終更新：2026-12-24
+
+## トップの動画
+
+日英で、いまの写真と縦の動画を交互に見せる。動画は `src/static/top-video-v1/`（mp4 と同じ名前の jpg）、説明と位置は `site.json` の `hero.movies`、並びは PC が `moviesPc`（3本で1組）、スマホが `moviesPhone`（写真1枚のあとに1本ずつ3回。本数は3の倍数）。繰り返さず、動画が終わると次へ進むので、PC の同じ組の3本は長さをそろえる。動画を替えるときは、置き場の名前の番号も上げる（公開フォルダの mp4 入りのフォルダは上書きされないため）。
+
+## トップ・ガイドのフォント
+src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v1.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
 
 2026-12-21　来店前の疑問に答えるガイドを確認用に追加（shibuya-takeout）。本番への移行は記事と一覧の差分のみ。公開時に料金・利用条件を再確認し、最新のmainの表示速度対策を維持する。
 
@@ -20,7 +27,7 @@
 | 残すもの | `casse_movie_app/` など `_movie_app` で終わるフォルダ、`casse_app/`、`movie/`・`movie_app/`、mp4 の入ったフォルダ、`.well-known/`、`wp-content/uploads/`、Search Console などの確認ファイル |
 | ページ | トップ・`/menu/`（日英）・`/news/`・`/en/`・`/shooting/`（撮影・取材） |
 | 共通の部品 | 右下の「上へ戻る」丸ボタン（全ページ。操作が止まって1秒後に表示）、薄い水色のフッター（住所・営業時間などの一覧。JASRAC番号はフッターに出さない）、スマホのカセットのメニュー（押すと裏返って全画面メニュー、閉じるたびにA面/B面が入れ替わり、面はブラウザに記憶）。RECOCO と同じ形。リンクはサイト全体で下線なし（マウスを乗せると水色、文中のリンクは太字。アイコンのないリンクには細い線の矢印（→、外部サイトは ↗）を付ける。メニューの今いるページ印だけ下線） |
-| お知らせ | 最新は 2026-11-26「12月1日（火）臨時休業のお知らせ」（日英、終日撮影のため。カレンダーは `src/assets/img/news/20261126-temporary-closure-calendar.png`、受け取った画像のまま）と、同じ日の「年末年始休業のお知らせ」（日英、営業カレンダーは `src/assets/img/news/20261126-new-year-holiday-calendar.webp`。受け取った画像の端の白い帯と線だけを切ったもの。休業明け以降も残す。11-20 に出した同じお知らせ（12/1の臨時休業の一文入り）は依頼者の指示で削除した）。`/news.json` を公開し、announce 以外を pom-inc.co.jp が取り込む（`newsSources` 追加済み）。`campaign` は「イベント」と表示 |
+| お知らせ | 最新は 2026-12-24「特別営業期間のお知らせ 2026冬」（id `20261224-special-period`。冬休み期間 12/24〜12/28、チャージ料金は土日祝日料金と同額。日英、画像なし）。その前は 2026-11-26「12月1日（火）臨時休業のお知らせ」（日英、終日撮影のため。カレンダーは `src/assets/img/news/20261126-temporary-closure-calendar.png`、受け取った画像のまま）と、同じ日の「年末年始休業のお知らせ」（日英、営業カレンダーは `src/assets/img/news/20261126-new-year-holiday-calendar.webp`。受け取った画像の端の白い帯と線だけを切ったもの。休業明け以降も残す。11-20 に出した同じお知らせ（12/1の臨時休業の一文入り）は依頼者の指示で削除した）。`/news.json` を公開し、announce 以外を pom-inc.co.jp が取り込む（`newsSources` 追加済み）。`campaign` は「イベント」と表示 |
 | 計測 | GTM `GTM-MGV4V8R6`（公開バージョン2）に GA4 の Google タグ（`G-Q9Y1B6JZJW`、GA4 は株式会社ポム／casse.cafe プロパティ 514856526）と、`click_cta`・`link_click` の GA4 イベントタグを入れた。サイト側は dataLayer に送るだけで、gtag は直接入れていない。GA4 にカスタム定義（cta_name・cta_label・cta_place・link_type・link_place）と探索レポート「ボタン別クリック数（click_cta）」あり |
 
 ## やりかけ・次にやること
