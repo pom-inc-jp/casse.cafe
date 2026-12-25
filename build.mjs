@@ -451,6 +451,8 @@ async function build() {
   const media = (await readJSON(path.join(SRC, '_data/media.json'))).items || [];
   const menu = await readJSON(path.join(SRC, '_data/menu.json'));
   const news = await loadNews(site);
+  // 営業日のお知らせを、期間中だけ過ごし方ガイドの冒頭に出す（lib/guide-notice.mjs）
+  const notices = takeNotices(news, t0, ['shibuya']);
 
   const partials = {};
   for (const f of await fs.readdir(path.join(SRC, '_partials'))) {
@@ -482,8 +484,6 @@ async function build() {
   const guest = site.charge.rows.find(row => row.label === '一般');
   const drink = menu.categories.flatMap(cat => cat.items).find(item => item.name === 'レモンスカッシュ');
   const guidePrices = guest.prices.map(price => (price + drink.in).toLocaleString('ja-JP'));
-  // 営業日のお知らせを、期間中だけ過ごし方ガイドの冒頭に出す（lib/guide-notice.mjs）
-  const notices = takeNotices(news, t0, ['shibuya']);
   const shared = {
     guideGuest: { weekday: guidePrices[0], holiday: guidePrices[1] },
     site,
