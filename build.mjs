@@ -26,6 +26,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { addPhraseBreaks } from './lib/phrase.mjs';
+import { takeNotices, putNotices } from './lib/guide-notice.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
@@ -450,6 +451,8 @@ async function build() {
   const media = (await readJSON(path.join(SRC, '_data/media.json'))).items || [];
   const menu = await readJSON(path.join(SRC, '_data/menu.json'));
   const news = await loadNews(site);
+  // 営業日のお知らせを、期間中だけ過ごし方ガイドの冒頭に出す（lib/guide-notice.mjs）
+  const notices = takeNotices(news, t0, ['shibuya']);
 
   const partials = {};
   for (const f of await fs.readdir(path.join(SRC, '_partials'))) {
@@ -620,6 +623,7 @@ async function build() {
     }
     let content = render(body, ctx, pagePartials, `pages/${rel}`);
     if (urlPath.startsWith('/guide/')) {
+      content = putNotices(content, notices, esc);
       // 記事冒頭と一覧の先頭を優先し、下部の関連記事は近づいてから読み込む。
       let count = 0;
       content = content.replace(/<img\b[^>]*>/gi, tag => {
