@@ -455,3 +455,7 @@ html[lang="en"] .body-text { max-width: 32em; }
 }
 .has-dot-cursor .lightbox, .has-dot-cursor .lightbox button { cursor: auto; }
 .has-dot-cursor .lightbox button { cursor: pointer; }
+
+/* 写真・動画の保存メニューを出さない（スマホの長押し・ドラッグ）。右クリックは js 側 */
+img,video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+a:has(img),a:has(video){-webkit-touch-callout:none}
